@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Keranjang Belanja - Luxe Thread</title>
+  </head>
+  <body class="bg-obsidian text-cream font-body antialiased">
+    
+    <!-- Simple Header for Checkout Flow -->
+    <header class="py-6 border-b border-iron bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <a href="/" class="font-display font-bold text-2xl text-gold tracking-widest leading-none">LUXE THREAD</a>
+      </div>
+    </header>
+
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20" x-data="{
+        items: [
+          { id: 1, name: 'Silk Wrap Blouse', size: 'L', color: 'Hitam', price: 285000, qty: 1, img: 'https://images.unsplash.com/photo-1550614000-4b95d466f16c?q=80&w=200&auto=format&fit=crop' },
+          { id: 2, name: 'Midi Pleated Skirt', size: 'M', color: 'Krem', price: 215000, qty: 2, img: 'https://images.unsplash.com/photo-1583496661160-c588c4b14068?q=80&w=200&auto=format&fit=crop' }
+        ],
+        shipping: 15000,
+        get subtotal() {
+          return this.items.reduce((sum, item) => sum + (item.price * item.qty), 0);
+        },
+        get total() {
+          return this.subtotal + this.shipping;
+        },
+        format(val) {
+          return new Intl.NumberFormat('id-ID', { style: 'currency', currency: 'IDR', minimumFractionDigits: 0 }).format(val);
+        }
+    }">
+      
+      <div class="flex items-end justify-between mb-8 pb-4 border-b border-iron">
+        <h1 class="font-display text-3xl md:text-4xl text-white">Keranjang Belanja</h1>
+        <span class="text-silver font-body text-sm"><span x-text="items.length"></span> Item</span>
+      </div>
+
+      <template x-if="items.length === 0">
+        <div class="text-center py-20">
+          <p class="text-dim text-lg mb-6">Keranjang Anda masih kosong.</p>
+          <button class="btn-primary" onclick="window.location.href='/shop.html'">Mulai Belanja</button>
+        </div>
+      </template>
+
+      <template x-if="items.length > 0">
+        <div>
+          <!-- Cart Items -->
+          <div class="space-y-6 mb-12">
+            <template x-for="(item, index) in items" :key="item.id">
+              <div class="flex flex-col sm:flex-row gap-6 p-4 border border-iron bg-charcoal rounded-xl items-center relative">
+                <img :src="item.img" :alt="item.name" class="w-24 h-32 object-cover rounded-lg bg-graphite">
+                <div class="flex-1 flex flex-col sm:flex-row justify-between w-full">
+                  <div class="mb-4 sm:mb-0">
+                    <h3 class="font-display text-xl text-white mb-1" x-text="item.name"></h3>
+                    <p class="text-dim text-sm mb-2">Ukuran: <span x-text="item.size"></span> &middot; Warna: <span x-text="item.color"></span></p>
+                    <p class="font-semibold text-white" x-text="format(item.price)"></p>
+                  </div>
+                  <div class="flex items-center gap-6">
+                    <div class="flex items-center border border-iron rounded-full overflow-hidden bg-graphite">
+                      <button @click="item.qty > 1 ? item.qty-- : items.splice(index, 1)" class="w-8 h-8 flex items-center justify-center text-white hover:text-gold transition">-</button>
+                      <span class="w-8 text-center text-white text-sm" x-text="item.qty"></span>
+                      <button @click="item.qty++" class="w-8 h-8 flex items-center justify-center text-white hover:text-gold transition">+</button>
+                    </div>
+                    <button @click="items.splice(index, 1)" class="text-error hover:text-red-400 transition" title="Hapus">
+                      <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" /></svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </template>
+          </div>
+
+          <!-- Summary -->
+          <div class="border-t border-iron pt-8 max-w-sm ml-auto">
+            <div class="flex justify-between text-silver mb-4">
+              <span>Subtotal</span>
+              <span x-text="format(subtotal)"></span>
+            </div>
+            <div class="flex justify-between text-silver mb-6 pb-6 border-b border-iron">
+              <span>Estimasi Ongkir</span>
+              <span x-text="format(shipping)"></span>
+            </div>
+            <div class="flex justify-between text-white font-semibold text-xl mb-8">
+              <span>Total</span>
+              <span class="text-gold" x-text="format(total)"></span>
+            </div>
+            <div class="flex flex-col-reverse sm:flex-row gap-4">
+              <button class="btn-ghost flex-1 py-3 text-center" onclick="window.location.href='/shop.html'">&#8592; Lanjut Belanja</button>
+              <button class="btn-primary flex-1" onclick="window.location.href='/checkout-step1.html'">CHECKOUT &#8594;</button>
+            </div>
+          </div>
+        </div>
+      </template>
+
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

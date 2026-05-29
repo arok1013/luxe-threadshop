@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Luxe Thread - Wear Your Story</title>
+  </head>
+  <body class="bg-obsidian text-cream font-body antialiased" x-data="{ mobileMenuOpen: false, cartOpen: false }">
+    
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-[60px] md:h-[72px]">
+          <!-- Mobile Menu Button -->
+          <div class="flex items-center md:hidden">
+            <button @click="mobileMenuOpen = true" class="text-white hover:text-gold transition">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Logo -->
+          <div class="flex-shrink-0 flex flex-col justify-center items-center md:items-start cursor-pointer" onclick="window.location.href='/'">
+            <h1 class="font-display font-bold text-2xl md:text-3xl text-gold tracking-widest leading-none">LUXE THREAD</h1>
+            <span class="font-body text-[10px] text-silver tracking-[0.2em] uppercase mt-1">Wear Your Story</span>
+          </div>
+
+          <!-- Desktop Menu -->
+          <div class="hidden md:flex items-center space-x-8">
+            <a href="/" class="text-gold font-medium tracking-widest text-sm uppercase">Home</a>
+            <a href="/shop.html" class="text-silver hover:text-gold transition font-medium tracking-widest text-sm uppercase">Shop</a>
+            <a href="#" class="text-silver hover:text-gold transition font-medium tracking-widest text-sm uppercase">Kategori ▾</a>
+            <a href="#" class="text-silver hover:text-gold transition font-medium tracking-widest text-sm uppercase">New Arrival</a>
+            <a href="#" class="text-error hover:text-white transition font-medium tracking-widest text-sm uppercase">Sale</a>
+          </div>
+
+          <!-- Cart Icon -->
+          <div class="flex items-center">
+            <button @click="cartOpen = true" class="relative text-white hover:text-gold transition p-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+              <span class="absolute top-0 right-0 inline-flex items-center justify-center px-1.5 py-0.5 text-[10px] font-bold leading-none text-obsidian bg-gold rounded-full transform translate-x-1/4 -translate-y-1/4">2</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Mobile Menu Drawer (Alpine.js) -->
+    <div x-show="mobileMenuOpen" class="relative z-50 md:hidden" aria-labelledby="slide-over-title" role="dialog" aria-modal="true" style="display: none;">
+      <div x-show="mobileMenuOpen" x-transition.opacity class="fixed inset-0 bg-black/80 transition-opacity"></div>
+      <div class="fixed inset-0 overflow-hidden">
+        <div class="absolute inset-0 overflow-hidden">
+          <div class="pointer-events-none fixed inset-y-0 left-0 flex max-w-xs w-full pr-10">
+            <div x-show="mobileMenuOpen" 
+                 x-transition:enter="transform transition ease-in-out duration-300 sm:duration-500" 
+                 x-transition:enter-start="-translate-x-full" 
+                 x-transition:enter-end="translate-x-0" 
+                 x-transition:leave="transform transition ease-in-out duration-300 sm:duration-500" 
+                 x-transition:leave-start="translate-x-0" 
+                 x-transition:leave-end="-translate-x-full" 
+                 class="pointer-events-auto w-full">
+              <div class="flex h-full flex-col overflow-y-scroll bg-obsidian py-6 shadow-xl border-r border-iron">
+                <div class="px-4 sm:px-6 flex items-center justify-between">
+                  <h2 class="font-display font-bold text-xl text-gold tracking-widest" id="slide-over-title">MENU</h2>
+                  <button @click="mobileMenuOpen = false" type="button" class="rounded-md text-silver hover:text-white focus:outline-none">
+                    <span class="sr-only">Close panel</span>
+                    <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </button>
+                </div>
+                <div class="relative mt-6 flex-1 px-4 sm:px-6">
+                  <div class="flex flex-col space-y-6">
+                    <a href="/" class="text-gold font-medium tracking-widest text-lg uppercase">Home</a>
+                    <a href="/shop.html" class="text-white hover:text-gold font-medium tracking-widest text-lg uppercase">Shop</a>
+                    <a href="#" class="text-white hover:text-gold font-medium tracking-widest text-lg uppercase">Kategori</a>
+                    <a href="#" class="text-white hover:text-gold font-medium tracking-widest text-lg uppercase">New Arrival</a>
+                    <a href="#" class="text-error font-medium tracking-widest text-lg uppercase">Sale</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+      <!-- Background Image -->
+      <div class="absolute inset-0 z-0 bg-graphite">
+        <!-- Using a placeholder image with similar vibe, replace with actual luxury fashion photo -->
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?q=80&w=2070&auto=format&fit=crop" alt="Fashion Background" class="w-full h-full object-cover object-center opacity-60" />
+        <div class="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-black/30"></div>
+      </div>
+
+      <!-- Hero Content -->
+      <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
+        <span class="font-body text-xs md:text-sm tracking-[0.3em] uppercase text-gold mb-6 animate-[fadeSlideUp_0.8s_ease_forwards]">New Collection</span>
+        <h2 class="font-display text-4xl md:text-hero font-light italic text-white leading-tight mb-8 animate-[fadeSlideUp_1s_ease_forwards] opacity-0" style="animation-delay: 0.2s;">
+          The Art of <br/> Being You.
+        </h2>
+        <div class="animate-[fadeSlideUp_1.2s_ease_forwards] opacity-0" style="animation-delay: 0.4s;">
+          <button class="btn-primary" onclick="window.location.href='/shop.html'">Explore Collection &rarr;</button>
+        </div>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center animate-bounce z-10 text-silver">
+        <span class="text-[10px] tracking-[0.2em] uppercase mb-2">Scroll to Discover</span>
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+        </svg>
+      </div>
+    </header>
+
+    <!-- Shop By Category -->
+    <section class="py-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+      <div class="text-center mb-16">
+        <h3 class="font-display text-3xl md:text-4xl text-white tracking-wider mb-2">Shop By Category</h3>
+        <div class="w-16 h-[1px] bg-gold mx-auto"></div>
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
+        <!-- Category 1 -->
+        <a href="/shop.html" class="group relative aspect-[1/1.2] overflow-hidden bg-charcoal rounded-xl cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=800&auto=format&fit=crop" alt="Dress" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col items-center justify-end transform transition-transform duration-300">
+            <h4 class="font-display text-2xl text-white mb-1">Dress</h4>
+            <span class="font-body text-xs text-gold tracking-widest uppercase">24 Item</span>
+          </div>
+        </a>
+
+        <!-- Category 2 -->
+        <a href="/shop.html" class="group relative aspect-[1/1.2] overflow-hidden bg-charcoal rounded-xl cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1598554747436-c9293d6a588f?q=80&w=800&auto=format&fit=crop" alt="Blouse" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col items-center justify-end transform transition-transform duration-300">
+            <h4 class="font-display text-2xl text-white mb-1">Blouse</h4>
+            <span class="font-body text-xs text-gold tracking-widest uppercase">18 Item</span>
+          </div>
+        </a>
+
+        <!-- Category 3 -->
+        <a href="/shop.html" class="group relative aspect-[1/1.2] overflow-hidden bg-charcoal rounded-xl cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop" alt="Celana" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col items-center justify-end transform transition-transform duration-300">
+            <h4 class="font-display text-2xl text-white mb-1">Celana</h4>
+            <span class="font-body text-xs text-gold tracking-widest uppercase">32 Item</span>
+          </div>
+        </a>
+
+        <!-- Category 4 -->
+        <a href="/shop.html" class="group relative aspect-[1/1.2] overflow-hidden bg-charcoal rounded-xl cursor-pointer">
+          <img src="https://images.unsplash.com/photo-1551028719-00167b16eac5?q=80&w=800&auto=format&fit=crop" alt="Outer" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 opacity-80 group-hover:opacity-100" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent"></div>
+          <div class="absolute bottom-0 left-0 w-full p-6 flex flex-col items-center justify-end transform transition-transform duration-300">
+            <h4 class="font-display text-2xl text-white mb-1">Outer</h4>
+            <span class="font-body text-xs text-gold tracking-widest uppercase">15 Item</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-iron bg-charcoal pt-16 pb-8">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-8 mb-12">
+          <div class="col-span-1 md:col-span-2">
+            <h2 class="font-display font-bold text-2xl text-gold tracking-widest mb-4">LUXE THREAD</h2>
+            <p class="text-silver text-sm max-w-sm mb-6 leading-relaxed">
+              Platform e-commerce fashion modern yang menghadirkan pengalaman belanja pakaian eksklusif dengan mudah dan elegan.
+            </p>
+          </div>
+          <div>
+            <h4 class="font-heading text-lg text-white mb-4">Layanan</h4>
+            <ul class="space-y-3">
+              <li><a href="#" class="text-silver hover:text-gold text-sm transition">Cara Belanja</a></li>
+              <li><a href="#" class="text-silver hover:text-gold text-sm transition">Pengiriman</a></li>
+              <li><a href="#" class="text-silver hover:text-gold text-sm transition">Konfirmasi Pembayaran</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-heading text-lg text-white mb-4">Hubungi Kami</h4>
+            <ul class="space-y-3">
+              <li class="text-silver text-sm flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+                hello@luxethread.id
+              </li>
+              <li class="text-silver text-sm flex items-center gap-2">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+                </svg>
+                +62 812-2669-6721
+              </li>
+            </ul>
+          </div>
+        </div>
+        <div class="border-t border-iron pt-8 flex flex-col md:flex-row justify-between items-center">
+          <p class="text-dim text-xs">&copy; 2026 Luxe Thread. All rights reserved.</p>
+          <div class="flex space-x-4 mt-4 md:mt-0">
+             <a href="#" class="text-dim hover:text-white transition text-xs">Privacy Policy</a>
+             <a href="#" class="text-dim hover:text-white transition text-xs">Terms of Service</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

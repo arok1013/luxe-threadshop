@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    * {
+        box-sizing: border-box;
+    }
+    html {
+        scroll-behavior: smooth;
+    }
+    body {
+        background-color: #0A0A0A;
+        color: #EDE8DE;
+        font-family: 'Jost', sans-serif;
+        -webkit-font-smoothing: antialiased;
+    }
+    ::-webkit-scrollbar {
+        width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #0A0A0A;
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #2A2A2A;
+        border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #C9A84C;
+    }
+}
+
+@layer components {
+    /* === BUTTONS === */
+    .btn-primary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full font-body font-semibold text-sm tracking-widest uppercase bg-gradient-gold text-obsidian border-none cursor-pointer transition-all duration-300;
+        padding: 14px 32px;
+        box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    }
+    .btn-primary:hover {
+        @apply -translate-y-0.5;
+        box-shadow: 0 8px 25px rgba(201,168,76,0.5);
+    }
+    .btn-secondary {
+        @apply inline-flex items-center justify-center gap-2 rounded-full font-body font-semibold text-sm tracking-widest uppercase bg-transparent text-gold border border-gold cursor-pointer transition-all duration-300;
+        padding: 14px 32px;
+    }
+    .btn-secondary:hover {
+        background: rgba(201,168,76,0.1);
+    }
+    .btn-ghost {
+        @apply inline-flex items-center justify-center gap-2 rounded-full font-body font-medium text-sm tracking-wider bg-transparent text-silver border-none cursor-pointer transition-all duration-300;
+        padding: 12px 24px;
+    }
+    .btn-ghost:hover {
+        @apply text-white;
+    }
+    .btn-danger {
+        @apply inline-flex items-center justify-center gap-2 rounded-full font-body font-semibold text-sm tracking-widest uppercase cursor-pointer transition-all duration-300;
+        background: #E74C3C;
+        color: white;
+        padding: 12px 28px;
+    }
+    .btn-sm { padding: 8px 20px !important; @apply text-xs; }
+    .btn-lg { padding: 16px 40px !important; @apply text-base; }
+    .btn-full { @apply w-full; }
+
+    /* === PRODUCT CARD === */
+    .product-card {
+        @apply bg-charcoal border border-iron rounded-xl overflow-hidden transition-all duration-500 cursor-pointer relative;
+    }
+    .product-card:hover {
+        @apply border-gold-muted -translate-y-1;
+        box-shadow: 0 0 40px rgba(201,168,76,0.15), 0 8px 32px rgba(0,0,0,0.6);
+    }
+    .product-card__image {
+        @apply relative overflow-hidden bg-graphite;
+        aspect-ratio: 3/4;
+    }
+    .product-card__image img {
+        @apply w-full h-full object-cover transition-transform duration-700;
+    }
+    .product-card:hover .product-card__image img {
+        @apply scale-110;
+    }
+    .product-card__overlay {
+        @apply absolute inset-0 flex items-end p-4 opacity-0 transition-opacity duration-300;
+        background: rgba(0,0,0,0.5);
+    }
+    .product-card:hover .product-card__overlay {
+        @apply opacity-100;
+    }
+
+    /* === BADGES === */
+    .badge {
+        @apply absolute top-3 left-3 z-10 inline-block text-xs font-body font-semibold tracking-widest uppercase rounded-full;
+        padding: 4px 10px;
+    }
+    .badge--new { @apply bg-gold text-obsidian; }
+    .badge--sale { background: #E74C3C; @apply text-white; }
+    .badge--sold { @apply bg-graphite text-silver border border-iron; }
+    .badge--hot { background: #FF6B35; @apply text-white; }
+
+    /* === FORM INPUTS === */
+    .form-group { @apply flex flex-col gap-2; }
+    .form-label { @apply text-sm font-body font-medium text-cream tracking-wide; }
+    .form-label .required { @apply text-gold ml-0.5; }
+    .form-input {
+        @apply bg-graphite border border-iron rounded-lg text-white font-body text-base w-full transition-all duration-200 outline-none;
+        padding: 12px 16px;
+        color: #FAFAFA;
+    }
+    .form-input::placeholder { color: #6B6B6B; }
+    .form-input:focus {
+        @apply border-gold;
+        box-shadow: 0 0 0 3px rgba(201,168,76,0.15);
+    }
+    .form-input--error { @apply border-red-500; }
+    .form-error { @apply text-xs text-red-400; }
+    .form-help { @apply text-xs text-silver; }
+    
+    /* === SECTION TITLE === */
+    .section-title {
+        @apply font-display text-4xl md:text-5xl font-light text-white leading-tight;
+    }
+    .section-subtitle {
+        @apply font-body text-xs tracking-widest uppercase text-gold;
+    }
+    
+    /* === TOAST === */
+    .toast {
+        @apply fixed bottom-6 right-6 bg-charcoal border border-iron rounded-lg flex items-center gap-3 shadow-elevated z-50;
+        border-left: 3px solid #C9A84C;
+        padding: 16px 20px;
+        max-width: 360px;
+        transform: translateX(120%);
+        transition: transform 0.4s cubic-bezier(0.4,0,0.2,1);
+    }
+    .toast--show { transform: translateX(0); }
+    .toast--success { border-left-color: #2ECC71; }
+    .toast--error { border-left-color: #E74C3C; }
+    
+    /* === CARD === */
+    .card {
+        @apply bg-charcoal border border-iron rounded-xl overflow-hidden;
+    }
+    .card-elevated {
+        @apply bg-graphite border border-iron rounded-xl overflow-hidden;
+    }
+    
+    /* === NAV LINK === */
+    .nav-link {
+        @apply text-silver text-xs tracking-widest uppercase font-body font-medium transition-colors duration-200 hover:text-gold;
+    }
+    .nav-link-active {
+        @apply text-gold;
+    }
+
+    /* === STEP INDICATOR === */
+    .step-circle {
+        @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300;
+    }
+    .step-circle--done { @apply bg-gold text-obsidian; }
+    .step-circle--active {
+        @apply bg-transparent text-gold;
+        border: 2px solid #C9A84C;
+        box-shadow: 0 0 20px rgba(201,168,76,0.3);
+    }
+    .step-circle--pending { @apply bg-graphite text-dim border border-iron; }
+    .step-line { @apply h-px w-20 bg-iron; }
+    .step-line--done { @apply bg-gold; }
+}
+
+@layer utilities {
+    .text-gradient-gold {
+        background: linear-gradient(135deg, #C9A84C 0%, #E2C97E 50%, #C9A84C 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+    .bg-glass {
+        background: rgba(10,10,10,0.95);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+    .border-gold-subtle {
+        border-color: rgba(201,168,76,0.15);
+    }
+    .scrollbar-hide {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+    }
+    .scrollbar-hide::-webkit-scrollbar {
+        display: none;
+    }
+}

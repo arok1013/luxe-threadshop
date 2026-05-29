@@ -1,0 +1,96 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,400&family=Jost:wght@300;400;500;600&family=Playfair+Display:wght@700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-obsidian text-cream font-body;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-heading text-white;
+  }
+}
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply bg-gradient-gold text-obsidian font-body font-semibold text-sm tracking-widest uppercase py-3.5 px-8 rounded-full border-none cursor-pointer transition-all duration-300 shadow-gold hover:-translate-y-0.5 hover:shadow-[0_8px_25px_rgba(201,168,76,0.5)];
+  }
+  
+  .btn-secondary {
+    @apply bg-transparent text-gold border border-gold font-body font-semibold text-sm tracking-widest uppercase py-3.5 px-8 rounded-full cursor-pointer transition-all duration-300 hover:bg-gold/10;
+  }
+  
+  .btn-ghost {
+    @apply bg-transparent text-silver border-none hover:text-white transition-colors duration-300;
+  }
+
+  .btn-cart-quick {
+    @apply flex items-center justify-center gap-2 bg-white text-obsidian font-body font-semibold text-sm py-3 px-4 w-full cursor-pointer transition-colors duration-300 hover:bg-gold hover:text-white;
+  }
+  
+  /* Product Card */
+  .product-card {
+    @apply bg-charcoal border border-iron rounded-xl overflow-hidden transition-all duration-400 cursor-pointer hover:border-gold-muted hover:shadow-glow hover:-translate-y-1;
+  }
+  
+  .product-card__image {
+    @apply relative aspect-[3/4] overflow-hidden bg-graphite;
+  }
+  
+  .product-card__image img {
+    @apply w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-105;
+  }
+  
+  .product-card__overlay {
+    @apply absolute inset-0 bg-black/50 flex flex-col justify-end p-4 opacity-0 transition-opacity duration-300 group-hover:opacity-100;
+  }
+  
+  .product-card__info {
+    @apply p-4;
+  }
+  
+  /* Badges */
+  .badge {
+    @apply inline-block font-body text-[0.65rem] font-semibold tracking-widest uppercase py-1 px-2.5 rounded-full absolute top-3 left-3 z-10;
+  }
+  .badge--new {
+    @apply bg-gold text-obsidian;
+  }
+  .badge--sale {
+    @apply bg-error text-white;
+  }
+  .badge--sold {
+    @apply bg-graphite text-silver border border-iron;
+  }
+  
+  /* Forms */
+  .form-group {
+    @apply flex flex-col gap-2;
+  }
+  .form-label {
+    @apply font-body text-sm font-medium text-cream tracking-wide;
+  }
+  .form-input {
+    @apply bg-graphite border border-iron rounded-lg text-white font-body text-base py-3 px-4 transition-all duration-200 w-full focus:outline-none focus:border-gold focus:ring-[3px] focus:ring-gold/15;
+  }
+  .form-input::placeholder {
+    @apply text-dim;
+  }
+  
+  /* Checkout Steps */
+  .step__circle {
+    @apply w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold transition-all duration-300;
+  }
+  .step--done .step__circle {
+    @apply bg-gold text-obsidian;
+  }
+  .step--active .step__circle {
+    @apply bg-transparent border-2 border-gold text-gold shadow-gold;
+  }
+  .step--pending .step__circle {
+    @apply bg-graphite border border-iron text-dim;
+  }
+}

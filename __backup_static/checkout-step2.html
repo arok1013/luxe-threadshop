@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout (2/3) Alamat Pengiriman - Luxe Thread</title>
+  </head>
+  <body class="bg-obsidian text-cream font-body antialiased">
+    
+    <header class="py-6 border-b border-iron bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <a href="/" class="font-display font-bold text-2xl text-gold tracking-widest leading-none">LUXE THREAD</a>
+      </div>
+    </header>
+
+    <!-- Checkout Steps -->
+    <div class="border-b border-iron bg-charcoal">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <div class="flex items-center justify-center">
+          <div class="flex flex-col items-center gap-2 relative">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-gold text-obsidian">✓</div>
+            <span class="text-[0.65rem] tracking-widest uppercase text-gold absolute -bottom-6 w-max">Data Pemesan</span>
+          </div>
+          <div class="w-16 sm:w-24 h-px bg-gold mx-2"></div>
+          <div class="flex flex-col items-center gap-2 relative">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-transparent border-2 border-gold text-gold shadow-gold">2</div>
+            <span class="text-[0.65rem] tracking-widest uppercase text-gold absolute -bottom-6 w-max">Alamat</span>
+          </div>
+          <div class="w-16 sm:w-24 h-px bg-iron mx-2"></div>
+          <div class="flex flex-col items-center gap-2 relative">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-graphite border border-iron text-dim">3</div>
+            <span class="text-[0.65rem] tracking-widest uppercase text-dim absolute -bottom-6 w-max">Pembayaran</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+        
+        <!-- Form Section -->
+        <div class="lg:col-span-7">
+          <h2 class="font-display text-3xl text-white border-b border-iron pb-4 mb-8">Alamat Pengiriman</h2>
+          <form class="space-y-6" onsubmit="event.preventDefault(); window.location.href='/checkout-step3.html'">
+            
+            <div class="form-group">
+              <label class="form-label">Alamat Lengkap <span class="required">*</span></label>
+              <textarea class="form-input min-h-[100px] resize-y" placeholder="Nama Jalan, Gedung, No. Rumah, RT/RW..." required></textarea>
+            </div>
+            
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+              <div class="form-group">
+                <label class="form-label">Provinsi <span class="required">*</span></label>
+                <select class="form-input" required>
+                  <option value="" disabled selected>Pilih Provinsi</option>
+                  <option>Jawa Timur</option>
+                  <option>DKI Jakarta</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Kota / Kabupaten <span class="required">*</span></label>
+                <select class="form-input" required>
+                  <option value="" disabled selected>Pilih Kota</option>
+                  <option>Jember</option>
+                  <option>Surabaya</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Kode Pos <span class="required">*</span></label>
+              <input type="text" class="form-input w-full sm:w-1/2" placeholder="Contoh: 68132" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Catatan untuk Kurir <span class="text-dim text-xs">(Opsional)</span></label>
+              <input type="text" class="form-input" placeholder="Contoh: Titip di pos satpam">
+            </div>
+
+            <div class="pt-8 flex flex-col-reverse sm:flex-row gap-4 justify-between">
+              <button type="button" class="btn-ghost" onclick="window.history.back()">&larr; Kembali</button>
+              <button type="submit" class="btn-primary">LANJUT KE PEMBAYARAN &rarr;</button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Order Summary Collapsed -->
+        <div class="lg:col-span-5">
+          <div class="bg-charcoal border border-iron rounded-xl p-6 sticky top-8">
+            <h3 class="font-heading text-lg text-white mb-4">Ringkasan Pesanan</h3>
+            <div class="flex justify-between items-center pb-4 border-b border-iron mb-4">
+              <span class="text-silver text-sm">3 Item</span>
+              <span class="text-white font-medium">Rp 715.000</span>
+            </div>
+            <div class="flex justify-between items-center text-sm text-silver mb-6">
+              <span>Ongkos Kirim (Flat)</span>
+              <span>Rp 15.000</span>
+            </div>
+            <div class="flex justify-between items-end">
+              <span class="text-white font-medium">Total</span>
+              <span class="text-gold font-bold text-2xl">Rp 730.000</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

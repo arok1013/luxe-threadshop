@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout (3/3) Review & Pembayaran - Luxe Thread</title>
+  </head>
+  <body class="bg-obsidian text-cream font-body antialiased">
+    
+    <header class="py-6 border-b border-iron bg-obsidian">
+      <div class="max-w-7xl mx-auto px-4 text-center">
+        <a href="/" class="font-display font-bold text-2xl text-gold tracking-widest leading-none">LUXE THREAD</a>
+      </div>
+    </header>
+
+    <!-- Checkout Steps -->
+    <div class="border-b border-iron bg-charcoal">
+      <div class="max-w-4xl mx-auto px-4 py-8">
+        <div class="flex items-center justify-center">
+          <div class="flex flex-col items-center gap-2 relative">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-gold text-obsidian">✓</div>
+            <span class="text-[0.65rem] tracking-widest uppercase text-gold absolute -bottom-6 w-max">Data Pemesan</span>
+          </div>
+          <div class="w-16 sm:w-24 h-px bg-gold mx-2"></div>
+          <div class="flex flex-col items-center gap-2 relative">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-gold text-obsidian">✓</div>
+            <span class="text-[0.65rem] tracking-widest uppercase text-gold absolute -bottom-6 w-max">Alamat</span>
+          </div>
+          <div class="w-16 sm:w-24 h-px bg-gold mx-2"></div>
+          <div class="flex flex-col items-center gap-2 relative">
+            <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-semibold bg-transparent border-2 border-gold text-gold shadow-gold">3</div>
+            <span class="text-[0.65rem] tracking-widest uppercase text-gold absolute -bottom-6 w-max">Pembayaran</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-16">
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        
+        <!-- Review Pesanan -->
+        <div class="space-y-8">
+          <h2 class="font-display text-3xl text-white border-b border-iron pb-4">Review Pesanan</h2>
+          
+          <!-- Data Pemesan -->
+          <div class="bg-charcoal border border-iron rounded-xl p-6">
+            <div class="flex justify-between items-center mb-4 border-b border-iron pb-4">
+              <h3 class="font-heading text-lg text-white flex items-center gap-2">
+                👤 Data Pemesan
+              </h3>
+              <a href="/checkout-step1.html" class="text-xs text-gold underline hover:text-white transition">Edit</a>
+            </div>
+            <p class="text-sm text-cream font-medium mb-1">Siti Aminah</p>
+            <p class="text-sm text-silver">081234567890</p>
+          </div>
+
+          <!-- Alamat -->
+          <div class="bg-charcoal border border-iron rounded-xl p-6">
+            <div class="flex justify-between items-center mb-4 border-b border-iron pb-4">
+              <h3 class="font-heading text-lg text-white flex items-center gap-2">
+                📍 Alamat Pengiriman
+              </h3>
+              <a href="/checkout-step2.html" class="text-xs text-gold underline hover:text-white transition">Edit</a>
+            </div>
+            <p class="text-sm text-silver leading-relaxed">
+              Jl. Melati No. 12, Perumahan Bunga<br>
+              Jember, Jawa Timur<br>
+              68132
+            </p>
+          </div>
+
+          <!-- Pesanan -->
+          <div class="bg-charcoal border border-iron rounded-xl p-6">
+            <h3 class="font-heading text-lg text-white mb-4 border-b border-iron pb-4">📦 Pesanan</h3>
+            <div class="space-y-4 mb-6">
+              <div class="flex justify-between items-start gap-4">
+                <div class="flex-1">
+                  <p class="text-white text-sm font-medium">Silk Wrap Blouse <span class="text-dim text-xs ml-2">x1</span></p>
+                </div>
+                <span class="text-white text-sm font-medium">Rp 285.000</span>
+              </div>
+              <div class="flex justify-between items-start gap-4">
+                <div class="flex-1">
+                  <p class="text-white text-sm font-medium">Midi Pleated Skirt <span class="text-dim text-xs ml-2">x2</span></p>
+                </div>
+                <span class="text-white text-sm font-medium">Rp 430.000</span>
+              </div>
+            </div>
+            <div class="border-t border-iron pt-4 space-y-3 mb-4">
+              <div class="flex justify-between text-sm text-silver">
+                <span>Subtotal</span>
+                <span>Rp 715.000</span>
+              </div>
+              <div class="flex justify-between text-sm text-silver">
+                <span>Ongkir</span>
+                <span>Rp 15.000</span>
+              </div>
+            </div>
+            <div class="border-t border-iron pt-4 flex justify-between items-end">
+              <span class="text-white font-medium">TOTAL</span>
+              <span class="text-gold font-bold text-xl">Rp 730.000</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pembayaran QRIS -->
+        <div class="space-y-8">
+          <h2 class="font-display text-3xl text-white border-b border-iron pb-4">Pembayaran</h2>
+          
+          <div class="bg-charcoal border border-gold/30 rounded-xl p-8 text-center relative overflow-hidden shadow-[0_0_30px_rgba(201,168,76,0.05)]">
+            <h3 class="font-heading text-xl text-white mb-2">Bayar via QRIS</h3>
+            <p class="text-silver text-sm mb-8">Total Pembayaran: <span class="text-gold font-bold text-lg">Rp 730.000</span></p>
+            
+            <div class="bg-white p-4 rounded-xl inline-block mb-8 mx-auto border-4 border-gold/20">
+              <!-- Placeholder QRIS -->
+              <img src="https://upload.wikimedia.org/wikipedia/commons/d/d0/QR_code_for_mobile_English_Wikipedia.svg" alt="QRIS" class="w-48 h-48 mx-auto" />
+            </div>
+
+            <div class="text-left text-sm text-silver bg-graphite p-4 rounded-lg border border-iron mb-8">
+              <p class="text-white font-medium mb-2 text-xs uppercase tracking-widest">Panduan Pembayaran:</p>
+              <ol class="list-decimal list-inside space-y-1">
+                <li>Buka aplikasi e-wallet / m-banking Anda.</li>
+                <li>Pilih menu bayar/scan QR.</li>
+                <li>Scan QR Code di atas.</li>
+                <li>Masukkan nominal tepat <strong class="text-white">Rp 730.000</strong>.</li>
+                <li>Konfirmasi pembayaran.</li>
+              </ol>
+            </div>
+
+            <!-- Upload Bukti (Optional visually in prototype) -->
+            <div class="text-left mb-8">
+              <label class="block font-body text-sm font-medium text-cream tracking-wide mb-2">Upload Bukti Bayar <span class="text-dim text-xs">(Opsional)</span></label>
+              <input type="file" class="block w-full text-sm text-silver file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-gold/10 file:text-gold hover:file:bg-gold/20 cursor-pointer" />
+            </div>
+
+            <button class="btn-primary w-full shadow-glow" onclick="window.location.href='/checkout-success.html'">
+              <span class="flex items-center justify-center gap-2">
+                📱 Konfirmasi Pembayaran via WhatsApp
+              </span>
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

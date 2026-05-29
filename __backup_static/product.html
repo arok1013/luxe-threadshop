@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="id" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Silk Wrap Blouse - Luxe Thread</title>
+  </head>
+  <body class="bg-obsidian text-cream font-body antialiased" x-data="{ mobileMenuOpen: false, cartOpen: false, qty: 1, selectedSize: 'L', selectedColor: '#000' }">
+    
+    <!-- Navbar (Simplified for prototype) -->
+    <nav class="sticky top-0 z-50 bg-obsidian/95 backdrop-blur-md border-b border-gold/15">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-[60px] md:h-[72px]">
+          <div class="flex-shrink-0 flex flex-col justify-center items-center cursor-pointer" onclick="window.location.href='/'">
+            <h1 class="font-display font-bold text-2xl md:text-3xl text-gold tracking-widest leading-none">LUXE THREAD</h1>
+          </div>
+          <div class="flex items-center space-x-6">
+            <a href="/shop.html" class="hidden md:block text-silver hover:text-gold font-medium tracking-widest text-sm uppercase">← Back to Shop</a>
+            <button @click="cartOpen = true" class="relative text-white hover:text-gold transition p-2">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- Product Detail -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-12 lg:gap-20">
+        
+        <!-- Image Gallery -->
+        <div class="space-y-4">
+          <div class="aspect-[3/4] bg-graphite rounded-xl overflow-hidden relative">
+            <img src="https://images.unsplash.com/photo-1550614000-4b95d466f16c?q=80&w=800&auto=format&fit=crop" alt="Silk Wrap Blouse" class="w-full h-full object-cover">
+          </div>
+          <div class="grid grid-cols-4 gap-4">
+            <div class="aspect-square bg-graphite rounded-lg border-2 border-gold overflow-hidden cursor-pointer">
+               <img src="https://images.unsplash.com/photo-1550614000-4b95d466f16c?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover">
+            </div>
+            <div class="aspect-square bg-graphite rounded-lg border border-iron overflow-hidden cursor-pointer opacity-70 hover:opacity-100 transition">
+               <img src="https://images.unsplash.com/photo-1550614000-4b95d466f16c?q=80&w=200&auto=format&fit=crop" class="w-full h-full object-cover grayscale">
+            </div>
+          </div>
+        </div>
+
+        <!-- Product Info -->
+        <div class="flex flex-col">
+          <nav class="text-sm text-dim mb-6 flex items-center space-x-2">
+            <a href="/" class="hover:text-gold transition">Home</a>
+            <span>/</span>
+            <a href="/shop.html" class="hover:text-gold transition">Atasan Fashion</a>
+            <span>/</span>
+            <span class="text-silver">Silk Wrap Blouse</span>
+          </nav>
+          
+          <h1 class="font-display text-4xl md:text-5xl text-white mb-4">Silk Wrap Blouse</h1>
+          
+          <div class="flex items-end gap-4 mb-8 pb-8 border-b border-iron">
+            <span class="font-semibold text-3xl text-gold">Rp 285.000</span>
+            <div class="flex flex-col mb-1">
+              <span class="text-sm text-silver line-through">Rp 350.000</span>
+              <span class="text-xs text-error font-medium">Hemat 18%</span>
+            </div>
+          </div>
+
+          <!-- Select Size -->
+          <div class="mb-8">
+            <div class="flex justify-between items-center mb-4">
+              <span class="font-heading text-sm text-white tracking-widest uppercase">Ukuran</span>
+              <a href="#" class="text-xs text-dim underline hover:text-gold transition">Panduan Ukuran</a>
+            </div>
+            <div class="flex flex-wrap gap-3">
+              <button @click="selectedSize = 'S'" :class="selectedSize === 'S' ? 'border-gold text-gold bg-gold/10' : 'border-iron text-silver hover:border-gold hover:text-gold'" class="w-12 h-12 border transition flex items-center justify-center font-body text-sm rounded">S</button>
+              <button @click="selectedSize = 'M'" :class="selectedSize === 'M' ? 'border-gold text-gold bg-gold/10' : 'border-iron text-silver hover:border-gold hover:text-gold'" class="w-12 h-12 border transition flex items-center justify-center font-body text-sm rounded">M</button>
+              <button @click="selectedSize = 'L'" :class="selectedSize === 'L' ? 'border-gold text-gold bg-gold/10' : 'border-iron text-silver hover:border-gold hover:text-gold'" class="w-12 h-12 border transition flex items-center justify-center font-body text-sm rounded">L</button>
+              <button class="w-12 h-12 border border-iron/50 text-dim bg-graphite/50 cursor-not-allowed flex items-center justify-center font-body text-sm rounded relative overflow-hidden">
+                XL <div class="absolute w-full h-[1px] bg-iron rotate-45"></div>
+              </button>
+            </div>
+          </div>
+
+          <!-- Select Color -->
+          <div class="mb-8">
+            <span class="block font-heading text-sm text-white tracking-widest uppercase mb-4">Warna</span>
+            <div class="flex gap-3">
+              <button @click="selectedColor = '#000'" :class="selectedColor === '#000' ? 'ring-2 ring-gold ring-offset-2 ring-offset-obsidian' : ''" class="w-8 h-8 rounded-full bg-black border border-iron transition"></button>
+              <button @click="selectedColor = '#F5F5DC'" :class="selectedColor === '#F5F5DC' ? 'ring-2 ring-gold ring-offset-2 ring-offset-obsidian' : ''" class="w-8 h-8 rounded-full bg-[#F5F5DC] border border-iron transition"></button>
+            </div>
+          </div>
+
+          <!-- Quantity -->
+          <div class="mb-10 flex items-center gap-6">
+            <span class="font-heading text-sm text-white tracking-widest uppercase">Qty</span>
+            <div class="flex items-center border border-iron rounded-full overflow-hidden bg-charcoal">
+              <button @click="qty > 1 ? qty-- : null" class="w-10 h-10 flex items-center justify-center text-white hover:bg-graphite transition">-</button>
+              <span class="w-10 text-center text-white font-medium" x-text="qty"></span>
+              <button @click="qty++" class="w-10 h-10 flex items-center justify-center text-white hover:bg-graphite transition">+</button>
+            </div>
+          </div>
+
+          <!-- Actions -->
+          <div class="flex flex-col sm:flex-row gap-4 mb-8">
+            <button class="btn-secondary flex-1" onclick="alert('Added to cart')">
+              + Tambah ke Keranjang
+            </button>
+            <button class="btn-primary flex-1" onclick="window.location.href='/checkout-step1.html'">
+              ⚡ Beli Sekarang
+            </button>
+          </div>
+
+          <div class="flex items-center gap-3 text-sm text-dim bg-charcoal p-4 rounded-lg border border-iron">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
+            </svg>
+            Estimasi tiba 2-4 hari kerja (Reguler)
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Description Tabs -->
+      <div class="mt-24 border-t border-iron pt-12 max-w-4xl">
+        <div class="flex space-x-8 mb-8 border-b border-iron">
+          <button class="pb-4 text-gold border-b-2 border-gold font-heading text-lg tracking-widest uppercase">Deskripsi</button>
+          <button class="pb-4 text-silver hover:text-white transition font-heading text-lg tracking-widest uppercase">Detail & Perawatan</button>
+        </div>
+        <div class="prose prose-invert prose-p:text-cream prose-p:leading-relaxed">
+          <p>Blouse elegan berpotongan wrap yang terbuat dari bahan silk premium. Memberikan efek jatuh yang cantik dan kilau mewah untuk acara formal maupun smart-casual. Detail pita di bagian samping memungkinkan Anda menyesuaikan siluet sesuai bentuk tubuh.</p>
+          <ul>
+            <li>Material: 100% Premium Silk Blend</li>
+            <li>Tali pita samping yang bisa diatur (adjustable)</li>
+            <li>V-neck line yang tegas</li>
+            <li>Lengan panjang dengan manset satu kancing</li>
+          </ul>
+        </div>
+      </div>
+      
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
